@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>酒井法子台灣粉絲會｜粉絲知識大挑戰</title>
+<style>
+:root{--ink:#25283a;--muted:#687087;--pink:#c74773;--pale:#fff2f6;--line:#eadde3;--gold:#bd8a32}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff7fa,#f1f4ff);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;color:var(--ink);min-height:100vh;padding:22px}
+main{max-width:720px;margin:0 auto}.hero{background:#fff;border:1px solid var(--line);border-radius:22px;padding:25px 22px;text-align:center;box-shadow:0 12px 36px #44223a12}
+.kicker{color:var(--pink);font-weight:800;letter-spacing:.08em;font-size:.85rem}.hero h1{font-size:clamp(1.45rem,5vw,2.2rem);margin:9px 0}.hero p{color:var(--muted);line-height:1.7;margin:8px 0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:16px;box-shadow:0 8px 24px #44223a0c}
+label{display:block;font-weight:700;margin:0 0 8px}input{width:100%;padding:13px 14px;border:1px solid #d9dce6;border-radius:12px;font-size:1rem}
+button{border:0;border-radius:12px;background:var(--pink);color:#fff;padding:13px 18px;font-size:1rem;font-weight:750;cursor:pointer}button.secondary{background:#f3e8ed;color:#71344b}button:disabled{opacity:.5;cursor:not-allowed}.full{width:100%;margin-top:16px}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin-bottom:12px}.bar{height:8px;background:#f0e8ed;border-radius:99px;overflow:hidden;margin-bottom:20px}.bar span{display:block;height:100%;background:var(--pink);width:0;transition:width .2s}
+.question{font-size:1.2rem;font-weight:800;line-height:1.55;margin:8px 0 18px}.choices{display:grid;gap:10px}.choice{display:block;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);padding:14px;border-radius:12px;font-weight:600}.choice.selected{border:2px solid var(--pink);background:var(--pale);padding:13px}
+.result{text-align:center}.score{font-size:3rem;font-weight:900;color:var(--pink);line-height:1.2}.rank{font-size:1.2rem;font-weight:850;margin:8px}.small{font-size:.88rem;color:var(--muted);line-height:1.6}.review{border-top:1px solid var(--line);padding:14px 0;text-align:left}.review strong{display:block;margin-bottom:5px}.tag{display:inline-block;background:#fff0d7;color:#785313;border-radius:99px;padding:5px 10px;font-weight:800;font-size:.82rem}
+.hidden{display:none!important}.notice{background:#fff8e8;border:1px solid #f0dfb5;border-radius:12px;padding:12px;color:#71571d;font-size:.88rem;line-height:1.6;margin-top:14px}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:18px 8px}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<div class="kicker">FAN KNOWLEDGE CHALLENGE</div>
+<h1>酒井法子台灣粉絲會<br>粉絲知識大挑戰</h1>
+<p>從台灣演唱會、記者會到海外粉絲活動，挑戰你對活動歷史的熟悉程度！</p>
+<div class="tag">10 題・滿分 100 分・S～E 六級</div>
+</section>
+
+<section class="panel" id="start">
+<label for="nickname">參賽暱稱</label>
+<input id="nickname" maxlength="20" placeholder="請輸入暱稱（最多 20 字）">
+<p class="small">本測驗以目前整理的粉絲活動時間軸資料編題。暱稱只用於本次畫面及成績分享，不會自動上傳。</p>
+<button class="full" id="begin">開始挑戰</button>
+</section>
+
+<section class="panel hidden" id="quiz">
+<div class="meta"><span id="counter">第 1 / 10 題</span><span id="points">每題 10 分</span></div>
+<div class="bar"><span id="progress"></span></div>
+<div class="question" id="question"></div>
+<div class="choices" id="choices"></div>
+<button class="full" id="next" disabled>確認答案</button>
+</section>
+
+<section class="panel hidden result" id="result">
+<div class="kicker">CHALLENGE COMPLETED</div>
+<h2 id="greeting">測驗完成</h2>
+<div class="score" id="score">0 / 100</div>
+<div class="rank" id="rank"></div>
+<p id="message" class="small"></p>
+<button class="full" id="share">分享我的成績</button>
+<button class="full secondary" id="again">重新挑戰</button>
+<div class="notice">此成績是本機測驗結果，不會自動進入多人排行榜。若要讓朋友共用網址並集中排名，還需要將網頁部署到公開網站，並另接成績資料庫。</div>
+<div id="reviews"></div>
+</section>
+<footer>酒井法子台灣粉絲會｜粉絲知識大挑戰<br>歷史題目依目前整理資料編製，正式公開競賽前建議逐題核對史料。</footer>
+</main>
+<script>
+const questions = [
+ {q:"1992 年 10 月 31 日的台北活動名稱是？",a:["想你演唱會","WORK OUT FINE 演唱會","WORDS OF LOVE 演唱會","有緣千里記者會"],c:0,e:"依目前整理的時間軸，1992 年 10 月 31 日為台北「想你演唱會」。"},
+ {q:"1992 年「想你演唱會」舉行的地點是？",a:["台北小巨蛋","台北市立體育場","中正紀念堂","台北國際會議中心"],c:1,e:"目前提供的紀錄地點為台北市立體育場。"},
+ {q:"1994 年 11 月 19 日的活動名稱是？",a:["想你演唱會","WORDS OF LOVE","有緣千里記者會","WORK OUT FINE"],c:2,e:"1994 年 11 月 19 日為「有緣千里記者會」。"},
+ {q:"「有緣千里記者會」的場地是？",a:["晶華酒店","凱悅飯店","灣仔體育館","台北市立體育場"],c:0,e:"目前整理的資料記載地點為晶華酒店。"},
+ {q:"在 1994 年「有緣千里記者會」上，酒井法子與哪位歌手現場合唱？",a:["孫耀威","任賢齊","張學友","郭富城"],c:0,e:"依目前提供的活動紀錄，酒井法子與孫耀威現場演唱。"},
+ {q:"1998 年 10 月 22 日台灣活動的相關記錄包含哪一項？",a:["香港握手會","機場接機及演唱會記者活動","日本出道 15 週年晚宴","台北首場演唱會"],c:1,e:"1998 年 10 月 22 日的紀錄包含台灣機場接機及演唱會記者活動，場地記載為凱悅飯店。"},
+ {q:"1998 年 10 月 24 日的「WORK OUT FINE」演唱會在哪個城市舉行？",a:["台北","高雄","嘉義","台中"],c:2,e:"目前整理的時間軸記載，該場演唱會在嘉義舉行。"},
+ {q:"2000 年 11 月 3 日至 4 日的「WORDS OF LOVE」演唱會舉行於哪裡？",a:["台北市立體育場","灣仔體育館","晶華酒店","嘉義市立體育場"],c:1,e:"目前提供的紀錄為香港灣仔體育館。"},
+ {q:"2000 年 11 月 4 日的香港粉絲握手活動，紀錄地點是？",a:["中環麗嘉酒店","凱悅飯店","晶華酒店","灣仔體育館"],c:0,e:"目前整理的資料記載地點為中環麗嘉酒店。"},
+ {q:"日本酒井法子出道 15 週年聖誕晚宴的日期是？",a:["1998 年 10 月 24 日","2000 年 11 月 4 日","2001 年 12 月 8 日","1994 年 11 月 19 日"],c:2,e:"目前提供的時間軸記載日期為 2001 年 12 月 8 日。"}
+];
+const tiers = [
+ [100,"S 級｜台灣活動史典藏級達人","滿分！本次測驗展現了完整的活動史答題表現。"],
+ [90,"A 級｜台灣活動史專家","對活動歷史相當熟悉。"],
+ [80,"B 級｜資深歷史研究粉絲","掌握多數重要活動資訊。"],
+ [60,"C 級｜資深應援粉絲","已有不錯的活動史基礎。"],
+ [40,"D 級｜熱情支持粉絲","再熟悉幾個重要年份與地點就更好了。"],
+ [0,"E 級｜入門見習粉絲","從這份時間軸開始認識活動歷史吧。"]
+];
+let name="", index=0, score=0, answers=[];
+const $=id=>document.getElementById(id);
+function show(id){["start","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+$("begin").onclick=()=>{name=$("nickname").value.trim();if(!name){$("nickname").focus();alert("請先輸入參賽暱稱。");return;}index=0;score=0;answers=[];show("quiz");render();};
+function render(){const q=questions[index];$("counter").textContent=`第 ${index+1} / ${questions.length} 題`;$("progress").style.width=`${index/questions.length*100}%`;$("question").textContent=q.q;$("choices").innerHTML="";$("next").disabled=true;$("next").textContent=index===questions.length-1?"完成測驗":"確認答案";q.a.forEach((v,i)=>{const b=document.createElement("button");b.className="choice";b.textContent=`${String.fromCharCode(65+i)}. ${v}`;b.onclick=()=>{answers[index]=i;[...$("choices").children].forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("next").disabled=false;};$("choices").appendChild(b);});}
+$("next").onclick=()=>{const q=questions[index];if(answers[index]===q.c)score+=10;if(index<questions.length-1){index++;render();}else finish();};
+function finish(){show("result");const tier=tiers.find(t=>score>=t[0]);$("greeting").textContent=`${name}，挑戰完成！`;$("score").textContent=`${score} / 100`;$("rank").textContent=tier[1];$("message").textContent=tier[2]+" 此分級反映本次測驗表現，不代表喜愛程度。";$("progress").style.width="100%";$("reviews").innerHTML="<h3>答案解析</h3>"+questions.map((q,i)=>`<div class="review"><strong>${i+1}. ${q.q}</strong><div>${answers[i]===q.c?"✅ 答對":"❌ 正確答案："+q.a[q.c]}</div><div class="small">${q.e}</div></div>`).join("");}
+$("share").onclick=async()=>{const tier=tiers.find(t=>score>=t[0]);const msg=`酒井法子台灣粉絲會｜粉絲知識大挑戰\n參賽者：${name}\n成績：${score} / 100\n等級：${tier[1]}\n你也來挑戰看看！`;if(navigator.share){try{await navigator.share({title:"粉絲知識大挑戰成績",text:msg});}catch(e){}}else{try{await navigator.clipboard.writeText(msg);alert("成績文字已複製，可以貼給朋友！");}catch(e){alert(msg);}}};
+$("again").onclick=()=>{show("start");$("nickname").value=name;};
+</script>
+</body>
+</html>
